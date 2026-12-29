@@ -4,7 +4,7 @@ This repository is an [isère](https://github.com/jeeyo/isere) app. **Read `iser
 
 ## What it is
 
-A demo of isère's Postgres client (`import postgres from 'postgres'`) on an FRDM-K64F: a guestbook that keeps its messages in PostgreSQL over TLS 1.3. The page says, for every request, whether the board opened a new connection (TCP, TLS handshake, SCRAM login) or reused the one the previous request parked.
+A demo of isère's Postgres client (`import postgres from 'isere:postgres'`) on an FRDM-K64F: a guestbook that keeps its messages in PostgreSQL over TLS 1.3. The page says, for every request, whether the board opened a new connection (TCP, TLS handshake, SCRAM login) or reused the one the previous request parked.
 
 Everything lives under `/guestbook`, so it can share a host name with other apps.
 
@@ -35,6 +35,7 @@ db/schema.sql             the schema, role grants, limits and retention
 db/demo.sh                a Postgres for the demo in Docker: TLS 1.3, its own CA, a random password
 db/local/                 what demo.sh generates (ignored by git): the CA, keys, and env.sh for the build
 tests/http.test.mjs       over HTTP: a throwaway Postgres with db/schema.sql on Linux, or a board read-only (ISERE_URL)
+jsconfig.json             types for the editor, from isere/types
 isere.json                env: database_url (empty: a real one is never committed)
 ```
 

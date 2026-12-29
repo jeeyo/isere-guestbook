@@ -5,14 +5,14 @@ Postgres from a microcontroller: a guestbook served by an NXP FRDM-K64F (Cortex-
 The page shows what the board did for each request: whether it opened a new connection to Postgres (TCP, a TLS handshake and a SCRAM-SHA-256 login) or reused the one the previous request left parked, which Postgres backend answered, and the board's own timing and memory. The difference is large on this chip: in [isère's measurements](https://github.com/jeeyo/isere/blob/main/BENCHMARK.md), a query took 1.6 s on a new connection and 49 ms on a parked one.
 
 ```js
-import postgres from 'postgres'
+import postgres from 'isere:postgres'
 
 const sql = postgres(env.database_url)
 const [row] = await sql`select status from guestbook.post(${name}, ${message}, ${client})`
 await sql.end()   // parks the connection for the next request
 ```
 
-`postgres` is isère's own client, with the API of [postgres.js](https://github.com/porsager/postgres).
+`isere:postgres` is isère's own client, with the API of [postgres.js](https://github.com/porsager/postgres).
 
 ## Run it on a board
 
