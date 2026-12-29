@@ -4,7 +4,7 @@ This repository is an [isère](https://github.com/jeeyo/isere) app. **Read `iser
 
 ## What it is
 
-A demo of isère's Postgres client (`isere/lib/pg.js`) on an FRDM-K64F: a guestbook that keeps its messages in PostgreSQL over TLS 1.3. The page says, for every request, whether the board opened a new connection (TCP, TLS handshake, SCRAM login) or reused the one the previous request parked.
+A demo of isère's Postgres client (`import postgres from 'postgres'`) on an FRDM-K64F: a guestbook that keeps its messages in PostgreSQL over TLS 1.3. The page says, for every request, whether the board opened a new connection (TCP, TLS handshake, SCRAM login) or reused the one the previous request parked.
 
 Everything lives under `/guestbook`, so it can share a host name with other apps.
 
@@ -12,7 +12,7 @@ Everything lives under `/guestbook`, so it can share a host name with other apps
 |---|---|
 | `GET /guestbook/` | `app/guestbook/index.html` from flash: the page, which calls the two below |
 | `GET /guestbook` | 301 to `/guestbook/` |
-| `GET /guestbook/entries` | `{ entries: [{ id, name, message, at }], db: { connection: "new" or "reused", pid, ms } }`: the 20 newest |
+| `GET /guestbook/entries` | `{ entries: [{ id, name, message, at }], db: { connection: "new" or "reused", pid, ms } }`: the 20 newest, or as many of them as fit in 6 KB |
 | `POST /guestbook/entries` | JSON `{ name, message }` (`content-type: application/json`, at most 1 KB): the same, plus `status`, `"ok"` or why the database refused |
 | `GET /` | 302 to `/guestbook/` |
 

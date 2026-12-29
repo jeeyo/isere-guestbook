@@ -127,6 +127,16 @@ describe('posting', { skip: REMOTE ? 'writes: only against a throwaway database'
     assert.deepEqual([r.entries[0].name, r.entries[0].message], ['tester', evil]);
   });
 
+  it('stays small whatever people write', async () => {
+    const long = { name: 'long', message: '\u0001'.repeat(140) };     // 6 bytes a character in JSON
+    let r;
+    for (let i = 0; i < 10; i++) r = await (await post(long, { 'cf-connecting-ip': `192.0.2.${100 + i}` })).json();
+    assert.equal(r.status, 'ok');
+    assert.ok(r.entries.length >= 5 && r.entries.length < 10, `${r.entries.length} entries`);
+    assert.deepEqual(r.entries.map((e) => e.id), r.entries.map((e) => e.id).sort((a, b) => b - a));
+    assert.ok(JSON.stringify(r.entries).length <= 6400);
+  });
+
   it('rate-limits a visitor to 3 posts per 10 minutes, but not the next one', async () => {
     const as = (ip, n) => post({ name: 'r', message: 'm' + n }, { 'cf-connecting-ip': ip }).then((x) => x.json());
     for (let i = 0; i < 3; i++) assert.equal((await as('192.0.2.2', i)).status, 'ok');
