@@ -1,5 +1,5 @@
-# A guestbook on a microcontroller: the page and the handler in app/, isère's Postgres client
-# (isere/lib/pg.js) under them, and the database's CA in flash for TLS.
+# A guestbook on a microcontroller: the page and the handler in app/, which imports isère's
+# Postgres client, and the database's CA in flash for TLS.
 #
 #   cmake -B build                                   # Linux, QuickJS
 #   cmake -B build-k64f -DISERE_BOARD=frdm-k64f -DJS_RUNTIME=jerryscript \
@@ -44,5 +44,4 @@ if(GUESTBOOK_CA_FILE)
   set(ca CA_FILE ${GUESTBOOK_CA_FILE})
 endif()
 
-# isère's lib/ first, so './pg.js' comes from there
-isere_add_app(isere_guestbook APP_DIRS ${ISERE_PATH}/lib app MANIFEST ${manifest} ${ca})
+isere_add_app(isere_guestbook APP_DIRS app MANIFEST ${manifest} ${ca})
