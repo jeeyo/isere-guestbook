@@ -1,0 +1,8 @@
+{
+  "name": "isere-guestbook",
+  "description": "A guestbook served by a microcontroller from a Postgres over TLS",
+  "version": "0.1.0",
+  "env": {
+    "database_url": ""
+  }
+}

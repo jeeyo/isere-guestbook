@@ -1,0 +1,6 @@
+build*/
+.toolchain/
+node_modules/
+*.log
+# db/demo.sh's certificates, keys and passwords
+/db/local/

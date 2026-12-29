@@ -1,0 +1,43 @@
+# CI: the app on Linux with both JS engines, against a throwaway Postgres with db/schema.sql,
+# and the FRDM-K64F firmware (without a database URL). How to build is isère's: build-app, in isere/.
+name: Build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  linux:
+    name: Linux (${{ matrix.runtime }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: [quickjs, jerryscript]
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init isere
+      - uses: ./isere/.github/actions/build-app
+        with:
+          runtime: ${{ matrix.runtime }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Postgres' server binaries
+        run: sudo apt-get update && sudo apt-get install -y postgresql
+
+      - name: HTTP tests
+        run: node --test tests/http.test.mjs
+
+  frdm-k64f:
+    name: FRDM-K64F firmware
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init isere
+      - uses: ./isere/.github/actions/build-app
+        with:
+          board: frdm-k64f
+          runtime: jerryscript
