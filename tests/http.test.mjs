@@ -2,7 +2,7 @@
 //
 // On Linux (the default): starts a throwaway Postgres with db/schema.sql (isère's
 // tests/postgres/lib.mjs: needs initdb, pg_ctl and psql) and ./build/isere_guestbook on it.
-//   ISERE_PATH   isère's checkout (default ./isere)
+//   ISERE_PATH   isère (default ./node_modules/@jeeyo/isere)
 //   BUILD_DIR    the Linux build (default ./build)
 //
 // Against a running server (the board): ISERE_URL=http://<board>:8080. Only reads and
@@ -17,7 +17,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REMOTE = process.env.ISERE_URL ? process.env.ISERE_URL.replace(/\/$/, '') : null;
-const ISERE = path.resolve(process.env.ISERE_PATH || path.join(ROOT, 'isere'));
+const ISERE = path.resolve(process.env.ISERE_PATH || path.join(ROOT, 'node_modules/@jeeyo/isere'));
 const BUILD = path.resolve(process.env.BUILD_DIR || path.join(ROOT, 'build'));
 const PORT = 8080;   // the Linux build listens there
 

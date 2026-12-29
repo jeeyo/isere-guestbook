@@ -18,11 +18,10 @@ await sql.end()   // parks the connection for the next request
 
 You need an FRDM-K64F on your LAN by Ethernet, its "SDA" USB port on this computer, Docker for the database, and `cmake`, `openssl`, `openocd` and `arm-none-eabi-gcc` ([isère's board guide](https://github.com/jeeyo/isere/blob/main/portable/frdm-k64f/AGENTS.md) has the details).
 
-**1. isère**, with only the submodules it needs:
+**1. isère**, from npm (Node 22 or later):
 
 ```sh
-git submodule update --init isere
-git -C isere submodule update --init 3rdparty/FreeRTOS 3rdparty/quickjs 3rdparty/jerryscript 3rdparty/mbedtls 3rdparty/lwip
+npm install
 ```
 
 **2. A database.** This starts PostgreSQL 18 in Docker with the schema, a random password, and a certificate for this computer's LAN address, which the board must be able to reach:
@@ -67,6 +66,7 @@ Visitors are told apart by the `CF-Connecting-IP` header, so the limit per visit
 ## Develop on Linux
 
 ```sh
+npm install
 cmake -B build -DJS_RUNTIME=jerryscript && cmake --build build -j
 node --test tests/http.test.mjs          # starts its own Postgres: needs initdb, pg_ctl and psql
 ```
