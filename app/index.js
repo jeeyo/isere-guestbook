@@ -1,4 +1,4 @@
-import postgres from 'postgres'
+import postgres from 'isere:postgres'
 
 // Everything lives under /guestbook, so it can share a host name with other apps. The page
 // (app/guestbook/index.html) is served from flash without JS.
@@ -86,6 +86,7 @@ async function post(request, env) {
   })
 }
 
+/** @type {ExportedHandler<typeof import('../isere.json').env>} */
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url)
