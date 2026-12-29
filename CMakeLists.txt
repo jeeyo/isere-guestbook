@@ -14,8 +14,8 @@
 #                           A board needs it for TLS; Linux falls back to the system's bundle.
 cmake_minimum_required(VERSION 3.21)
 
-# isère, from the isere/ submodule (or ISERE_PATH), and the board's toolchain
-include(isere/cmake/isere_import.cmake)
+# isère, from npm (or ISERE_PATH), and the board's toolchain
+include(node_modules/@jeeyo/isere/cmake/isere_import.cmake)
 
 project(isere_guestbook C CXX ASM)
 

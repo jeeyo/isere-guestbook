@@ -1,6 +1,6 @@
 # isere-guestbook
 
-This repository is an [isère](https://github.com/jeeyo/isere) app. **Read `isere/AGENTS.md` first**: it is how every isère app works (layout, `isere.json`, handlers, the JavaScript available, memory on a board, assets, CA certificates, Postgres, building, testing). This file covers only this app.
+This repository is an [isère](https://github.com/jeeyo/isere) app. **Run `npm install`, then read `node_modules/@jeeyo/isere/AGENTS.md` first**: it is how every isère app works (layout, `isere.json`, handlers, the JavaScript available, memory on a board, assets, CA certificates, Postgres, building, testing). This file covers only this app.
 
 ## What it is
 
@@ -35,7 +35,8 @@ db/schema.sql             the schema, role grants, limits and retention
 db/demo.sh                a Postgres for the demo in Docker: TLS 1.3, its own CA, a random password
 db/local/                 what demo.sh generates (ignored by git): the CA, keys, and env.sh for the build
 tests/http.test.mjs       over HTTP: a throwaway Postgres with db/schema.sql on Linux, or a board read-only (ISERE_URL)
-jsconfig.json             types for the editor, from isere/types
+jsconfig.json             types for the editor, from isère
+package.json              the isère version (package-lock.json pins it)
 isere.json                env: database_url (empty: a real one is never committed)
 ```
 

@@ -1,0 +1,8 @@
+{
+  "name": "isere-guestbook",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@jeeyo/isere": "^0.1.0"
+  }
+}
