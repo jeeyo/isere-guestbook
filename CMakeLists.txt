@@ -2,7 +2,7 @@
 # Postgres client, and the database's CA in flash for TLS.
 #
 #   cmake -B build                                   # Linux, QuickJS
-#   cmake -B build-k64f -DISERE_BOARD=frdm-k64f -DJS_RUNTIME=jerryscript \
+#   cmake -B build-k64f -DISERE_BOARD=frdm-k64f -DISERE_JS_ENGINE=jerryscript \
 #     -DGUESTBOOK_DATABASE_URL='postgres://guestbook:...@<host>:5432/<db>?sslmode=verify-full' \
 #     -DGUESTBOOK_CA_FILE=<pem>
 #   cmake --build build-k64f
