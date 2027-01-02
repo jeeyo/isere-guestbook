@@ -36,7 +36,7 @@ To use a Postgres of your own instead, see [below](#your-own-postgres).
 **3. The firmware**, built with that URL and CA, and flashed:
 
 ```sh
-cmake -B build-k64f -DISERE_BOARD=frdm-k64f -DJS_RUNTIME=jerryscript
+cmake -B build-k64f -DISERE_BOARD=frdm-k64f -DISERE_JS_ENGINE=jerryscript
 cmake --build build-k64f -j
 openocd -f interface/cmsis-dap.cfg -c "transport select swd" -f target/kx.cfg \
   -c init -c "kinetis mdm halt" -c "program build-k64f/isere_guestbook.elf verify" -c "reset run" -c shutdown
@@ -67,7 +67,7 @@ Visitors are told apart by the `CF-Connecting-IP` header, so the limit per visit
 
 ```sh
 npm install
-cmake -B build -DJS_RUNTIME=jerryscript && cmake --build build -j
+cmake -B build -DISERE_JS_ENGINE=jerryscript && cmake --build build -j
 node --test tests/http.test.mjs          # starts its own Postgres: needs initdb, pg_ctl and psql
 ```
 
